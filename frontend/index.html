@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Weather Forecasting System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; background-color: #0b0f19; }
+        .bg-fade-layer { transition: opacity 1.5s ease-in-out; background-size: cover; background-position: center; }
+        .apple-card { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="text-white min-h-screen relative overflow-x-hidden selection:bg-white/20">
+
+    <div id="bg-layer-1" class="bg-fade-layer absolute inset-0 z-0 opacity-100"></div>
+    <div id="bg-layer-2" class="bg-fade-layer absolute inset-0 z-0 opacity-0"></div>
+    <div class="absolute inset-0 bg-black/35 backdrop-brightness-[0.8] z-5"></div>
+
+    <div class="relative z-10 min-h-screen w-full flex flex-col items-center p-4 md:p-8">
+        
+        <header class="w-full max-w-xl flex gap-3 mb-4">
+            <input type="text" id="city-input" placeholder="🔍 Search for a city (e.g., Epe)" 
+                   class="flex-1 bg-black/25 border border-white/10 rounded-2xl px-5 py-3 text-base placeholder-white/40 text-white focus:outline-none focus:ring-2 focus:ring-white/10 backdrop-blur-md text-center transition-all">
+            <button id="search-btn" class="bg-white/10 hover:bg-white/20 border border-white/10 px-5 py-3 rounded-2xl text-sm font-semibold transition-all active:scale-95">Go</button>
+            <button id="unit-toggle" class="bg-white/10 hover:bg-white/20 border border-white/10 px-4 py-3 rounded-2xl text-sm font-bold transition-all min-w-[64px]" title="Toggle Measurement Metrics">°C</button>
+        </header>
+
+        <div id="error-card" class="hidden w-full max-w-xl bg-red-500/20 border border-red-500/30 text-red-100 p-4 rounded-2xl text-center text-sm mb-6 font-medium backdrop-blur-md animate-bounce"></div>
+
+        <main class="w-full max-w-xl flex flex-col items-center">
+            
+            <section class="text-center mb-8" id="hero-section">
+                <h2 id="ui-location" class="text-3xl font-light tracking-wide drop-shadow-md text-white">---</h2>
+                <div id="ui-temp-display" class="text-8xl font-thin tracking-tighter my-2 pl-4 drop-shadow-sm">--°</div>
+                <p id="ui-description" class="text-lg font-medium tracking-wide drop-shadow-sm opacity-90 capitalize">Awaiting Geolocation...</p>
+            </section>
+
+            <div class="grid grid-cols-2 gap-4 w-full">
+                
+                <div class="col-span-2 apple-card rounded-2xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2 mb-3">
+                        <span class="text-xs font-semibold tracking-wider uppercase opacity-60 flex items-center gap-1.5">🔮 24–72 Hour Predictive Horizon</span>
+                        <span id="ui-thi-badge" class="hidden text-[11px] bg-white/10 px-2.5 py-0.5 rounded-full font-medium tracking-wide">THI: --</span>
+                    </div>
+                    <div id="ai-forecast-deck" class="flex flex-col gap-3.5 divide-y divide-white/5">
+                        <p class="text-sm opacity-50 italic text-center py-4">Awaiting metrics pipeline execution...</p>
+                    </div>
+                </div>
+
+                <div class="apple-card rounded-2xl p-4 flex flex-col justify-between h-32 shadow-sm">
+                    <span class="text-xs font-semibold tracking-wider uppercase opacity-50">💧 Humidity</span>
+                    <div class="flex flex-col">
+                        <span id="ui-humidity" class="text-3xl font-light">--</span>
+                        <span class="text-[11px] opacity-60 mt-1">The dew point is active.</span>
+                    </div>
+                </div>
+
+                <div class="apple-card rounded-2xl p-4 flex flex-col justify-between h-32 shadow-sm">
+                    <span class="text-xs font-semibold tracking-wider uppercase opacity-50">💨 Wind Dynamics</span>
+                    <div class="flex flex-col">
+                        <span id="ui-wind" class="text-3xl font-light">--</span>
+                        <span class="text-[11px] opacity-60 mt-1">Current vectors tracking.</span>
+                    </div>
+                </div>
+
+                <div class="apple-card rounded-2xl p-4 flex flex-col justify-between h-32 shadow-sm">
+                    <span class="text-xs font-semibold tracking-wider uppercase opacity-50">⏲️ Pressure</span>
+                    <div class="flex flex-col">
+                        <span id="ui-pressure" class="text-3xl font-light">--</span>
+                        <span class="text-[11px] opacity-60 mt-1">Standard surface weight.</span>
+                    </div>
+                </div>
+
+                <div class="apple-card rounded-2xl p-4 flex flex-col justify-between h-32 shadow-sm">
+                    <span class="text-xs font-semibold tracking-wider uppercase opacity-50">☁️ Cloud Cover</span>
+                    <div class="flex flex-col">
+                        <span id="ui-clouds" class="text-3xl font-light">--</span>
+                        <span class="text-[11px] opacity-60 mt-1">Sky coverage ratio.</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <div id="notification-banner" class="w-full max-w-xl apple-card rounded-2xl p-3.5 text-center text-xs font-medium mt-6 tracking-wide shadow-sm flex items-center justify-center gap-2">
+            🔔 Initializing system data streams...
+        </div>
+
+        <footer class="mt-12 text-center text-[10px] opacity-40 font-mono tracking-widest uppercase">
+            Design Science Artifact Build • Technical Compliance Core v7.0
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
